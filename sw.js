@@ -1,4 +1,4 @@
-const CACHE='acrolab-v3-20261209';
+const CACHE='acrolab-v5-20261209';
 const SCOPE=self.registration.scope;
 const INDEX=new URL('index.html',SCOPE).href;
 const FILES=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(x=>new URL(x,SCOPE).href);

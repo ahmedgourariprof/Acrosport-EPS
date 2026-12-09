@@ -1,5 +1,5 @@
-ACROLAB V3 — 09/12/2026
-Décompresser ce ZIP et importer les six fichiers directement à la racine du dépôt GitHub existant. Ne pas importer le ZIP ni un dossier V3 supplémentaire.
-Remplacer les fichiers homonymes index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, LISEZ-MOI.txt. Commit changes, puis vérifier Actions / Pages.
-Ouvrir l'adresse HTTPS habituelle avec Internet. Recharger jusqu'à voir AcroLab V3. Dans QR / hors ligne, utiliser Vérifier la mise à jour, puis recharger. Tester ensuite en mode avion. Ne pas effacer les données du site sans sauvegarde Excel préalable.
-La V3 conserve les clés de stockage local et le code professeur de la version précédente sur la même origine. Pas de synchronisation entre appareils. Le code professeur est une protection locale, pas une authentification serveur.
+ACROLAB V5 — 09/12/2026
+Déposer les six fichiers à la racine du dépôt existant, remplacer index.html ET sw.js. Ne pas effacer les données locales.
+Élèves : accueil > Écrire notre projet > groupe, leçon, collectif ou individuel > Transmettre.
+Professeur : Projets reçus > toutes les leçons par défaut, filtres, impression et export Excel.
+Les projets et vidéos restent sur la tablette et dans le même navigateur. Pas de synchronisation entre appareils. Le code professeur protège l’interface uniquement.
