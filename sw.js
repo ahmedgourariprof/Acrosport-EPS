@@ -1,1 +1,36 @@
-const CACHE='acrolab-v2-prof';const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('acrolab-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;if(e.request.mode==='navigate'){e.respondWith(caches.match('./index.html').then(c=>c||fetch(e.request)));return}e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request)))})
+const CACHE='acrolab-v3-20261209';
+const SCOPE=self.registration.scope;
+const INDEX=new URL('index.html',SCOPE).href;
+const FILES=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(x=>new URL(x,SCOPE).href);
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ await cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})));
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(const key of await caches.keys()) if(key.startsWith('acrolab-')&&key!==CACHE) await caches.delete(key);
+ await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+ const req=event.request;
+ if(req.method!=='GET'||!req.url.startsWith(SCOPE))return;
+ if(req.mode==='navigate'){
+  event.respondWith((async()=>{
+   const cache=await caches.open(CACHE);
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),4500);
+   try{
+    const response=await fetch(INDEX,{cache:'no-store',signal:controller.signal});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    try{await cache.put(INDEX,response.clone());}catch(e){}
+    return response;
+   }catch(e){return (await cache.match(INDEX))||Response.error();}
+   finally{clearTimeout(timeout)}
+  })());return;
+ }
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  const hit=await cache.match(req);
+  return hit||fetch(req);
+ })());
+});

@@ -1,3 +1,5 @@
-ACROLAB — Pierre Loti
-Décompresser et déposer tous les fichiers à la racine du dépôt GitHub Pages public (sans listes ni vidéos d’élèves). Activer Settings > Pages > main > / (root). Une fois publié en HTTPS, ouvrir QR / hors ligne : le QR utilise l’adresse réelle. Installer sur chaque tablette connectée, attendre le cache et tester en mode avion.
-Le code enseignant est local, non une authentification serveur. Les listes, notes et vidéos ne sont pas synchronisées. Les vidéos sont locales et non incluses dans Excel. Exporter les résultats régulièrement. Import XLSX/CSV/TXT (ancien XLS : convertir). La grille 3e est une proposition pédagogique. Le référentiel lycée reprend la fiche établissement 2080002X_GT_CA3_ACROSPORT_V1 ; Première = entraînement. Le catalogue de figures est à compléter avec le code UNSS validé ; aucune cotation de figure inventée.
+ACROLAB V3 — 09/12/2026
+Décompresser ce ZIP et importer les six fichiers directement à la racine du dépôt GitHub existant. Ne pas importer le ZIP ni un dossier V3 supplémentaire.
+Remplacer les fichiers homonymes index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, LISEZ-MOI.txt. Commit changes, puis vérifier Actions / Pages.
+Ouvrir l'adresse HTTPS habituelle avec Internet. Recharger jusqu'à voir AcroLab V3. Dans QR / hors ligne, utiliser Vérifier la mise à jour, puis recharger. Tester ensuite en mode avion. Ne pas effacer les données du site sans sauvegarde Excel préalable.
+La V3 conserve les clés de stockage local et le code professeur de la version précédente sur la même origine. Pas de synchronisation entre appareils. Le code professeur est une protection locale, pas une authentification serveur.
